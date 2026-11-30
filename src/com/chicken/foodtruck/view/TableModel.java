@@ -1,0 +1,81 @@
+package com.chicken.foodtruck.view;
+import com.chicken.foodtruck.model.Item;
+import javax.swing.table.AbstractTableModel;
+import java.util.ArrayList;
+import java.util.List;
+/**
+ * TableModel.java
+ * @author Andrew Ngo, Kotaro Tomas
+ * Shows results of the table model
+ */
+public class TableModel extends AbstractTableModel {
+
+    private final String[] columns = {
+            "ID", "Name", "Description", "Price", "Vegetarian"
+    };
+
+    private List<Item> items = new ArrayList<>();
+
+    public void setItems(List<Item> items) {
+        this.items = new ArrayList<>(items);
+        fireTableDataChanged();
+    }
+
+    public Item getItemAt(int row) {
+        return items.get(row);
+    }
+
+    @Override
+    public int getRowCount() {
+        return items.size();
+    }
+
+    @Override
+    public int getColumnCount() {
+        return columns.length;
+    }
+
+    @Override
+    public String getColumnName(int column) {
+        return columns[column];
+    }
+
+    @Override
+    public Class<?> getColumnClass(int column) {
+        switch (column) {
+            case 0:
+                return Integer.class;
+            case 3:
+                return String.class;
+            case 4:
+                return Boolean.class;
+            default:
+                return String.class;
+        }
+    }
+
+    @Override
+    public Object getValueAt(int row, int column) {
+        Item item = items.get(row);
+
+        switch (column) {
+            case 0:
+                return item.getId();
+            case 1:
+                return item.getName();
+            case 2:
+                return item.getDescription();
+            case 3:
+                return String.format("%.2f", item.getPrice());
+            case 4:
+                return item.isVegetarian();
+            default:
+                return null;
+        }
+    }
+
+    public static void main(String[] args) {
+        System.out.println(System.getProperty("user.name"));
+        System.out.println(java.time.LocalDateTime.now());
+    }
+}
