@@ -7,13 +7,13 @@ import com.chicken.foodtruck.model.ItemRepository;
  * @author Andrew Ngo, Kotaro Tomas
  * Shows results of the controller
  */
-public class Controller {
+public class ItemController {
     // Stores the repository managing items
     private final ItemRepository repository;
     // Stores the view managing GUI
-    private final View view;
+    private final ItemView view;
     // Constructor that connects repository/view
-    public Controller(ItemRepository repository, View view) {
+    public ItemController(ItemRepository repository, ItemView view) {
         // Assigns repository/view to controller
         this.repository = repository;
         this.view = view;

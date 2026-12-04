@@ -8,9 +8,9 @@ import java.util.List;
  * @author Andrew Ngo, Kotaro Tomas
  * Shows results of view
  */
-public class View extends JFrame {
+public class ItemView extends JFrame {
     // Creates a table model
-    private final TableModel tableModel = new TableModel();
+    private final ItemTableModel tableModel = new ItemTableModel();
     // Creates a table
     private final JTable table = new JTable(tableModel);
     // Creates text fields
@@ -25,7 +25,7 @@ public class View extends JFrame {
     private final JButton deleteButton = new JButton("Delete");
     private final JButton clearButton = new JButton("Clear");
     // Constructor that sets the GUI
-    public View() {
+    public ItemView() {
         // Sets the title and dimensions
         setTitle("Food Truck Menu Tool");
         setSize(850, 550);
@@ -80,7 +80,7 @@ public class View extends JFrame {
         return table;
     }
     // Returns the table model
-    public TableModel getTableModel() {
+    public ItemTableModel getTableModel() {
         return tableModel;
     }
     // Returns the text in name field

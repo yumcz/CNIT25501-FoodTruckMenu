@@ -8,7 +8,7 @@ import java.util.List;
  * @author Andrew Ngo, Kotaro Tomas
  * Shows results of the table model
  */
-public class TableModel extends AbstractTableModel {
+public class ItemTableModel extends AbstractTableModel {
     // Defines the following five table column names
     private final String[] columns = {
             "ID", "Name", "Description", "Price", "Vegetarian"

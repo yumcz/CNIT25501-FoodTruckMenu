@@ -1,9 +1,8 @@
 package com.chicken.foodtruck;
 import com.chicken.foodtruck.model.ItemRepository;
-import com.chicken.foodtruck.model.InMemoryItemRepository;
 import com.chicken.foodtruck.model.FileItemRepository;
-import com.chicken.foodtruck.view.View;
-import com.chicken.foodtruck.view.Controller;
+import com.chicken.foodtruck.view.ItemView;
+import com.chicken.foodtruck.view.ItemController;
 import javax.swing.SwingUtilities;
 /**
  * Main.java
@@ -19,9 +18,9 @@ public class Main {
             ItemRepository repository =
                     new FileItemRepository();
             // Creates the GUI
-            View view = new View();
+            ItemView view = new ItemView();
             // Creates the controller for repository and view
-            new Controller(repository, view);
+            new ItemController(repository, view);
             // Makes the GUI visible
             view.setVisible(true);
         });
