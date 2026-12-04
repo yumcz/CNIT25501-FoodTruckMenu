@@ -4,42 +4,42 @@ import javax.swing.table.AbstractTableModel;
 import java.util.ArrayList;
 import java.util.List;
 /**
- * TableModel.java
+ * ItemTableModel.java
  * @author Andrew Ngo, Kotaro Tomas
  * Shows results of the table model
  */
 public class TableModel extends AbstractTableModel {
-
+    // Defines the following five table column names
     private final String[] columns = {
             "ID", "Name", "Description", "Price", "Vegetarian"
     };
-
+    // Creates a list to store all items
     private List<Item> items = new ArrayList<>();
-
+    // Updates a list of all stored items
     public void setItems(List<Item> items) {
         this.items = new ArrayList<>(items);
         fireTableDataChanged();
     }
-
+    // Returns an item in a specific row
     public Item getItemAt(int row) {
         return items.get(row);
     }
-
+    // Overrides the total number of rows
     @Override
     public int getRowCount() {
         return items.size();
     }
-
+    // Overrides the total number of columns
     @Override
     public int getColumnCount() {
         return columns.length;
     }
-
+    // Overrides the column names
     @Override
     public String getColumnName(int column) {
         return columns[column];
     }
-
+    // Overrides the data type for columns
     @Override
     public Class<?> getColumnClass(int column) {
         switch (column) {
@@ -53,7 +53,7 @@ public class TableModel extends AbstractTableModel {
                 return String.class;
         }
     }
-
+    // Overrides a value for specific row and column
     @Override
     public Object getValueAt(int row, int column) {
         Item item = items.get(row);

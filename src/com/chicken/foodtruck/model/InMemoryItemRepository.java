@@ -7,10 +7,11 @@ import java.util.List;
  * Shows results of the in memory menu item repository
  */
 public class InMemoryItemRepository implements ItemRepository {
-
+    // Creates a memory list to store items
     private final List<Item> items = new ArrayList<>();
+    // Stores the next available ID
     private int nextId = 1;
-
+    // Overrides containing copies of all stored items
     @Override
     public List<Item> findAll() {
         List<Item> result = new ArrayList<>();
@@ -19,7 +20,7 @@ public class InMemoryItemRepository implements ItemRepository {
         }
         return result;
     }
-
+    // Overrides searching items via ID
     @Override
     public Item findById(int id) {
         for (Item item : items) {
@@ -29,7 +30,7 @@ public class InMemoryItemRepository implements ItemRepository {
         }
         return null;
     }
-
+    // Overrides adding/updating existing items
     @Override
     public Item save(Item item) {
         if (item == null) {
@@ -51,7 +52,7 @@ public class InMemoryItemRepository implements ItemRepository {
         }
         throw new IllegalArgumentException("Error. Invalid Item ID.");
     }
-
+    // Overrides deleting existing items
     @Override
     public void deleteById(int id) {
         boolean removed = items.removeIf(item -> item.getId() == id);
@@ -60,7 +61,7 @@ public class InMemoryItemRepository implements ItemRepository {
             throw new IllegalArgumentException("Error. Invalid Item ID.");
         }
     }
-
+    // Creates a copy of an item
     private Item copy(Item item) {
         return new Item(
                 item.getId(),
@@ -70,7 +71,7 @@ public class InMemoryItemRepository implements ItemRepository {
                 item.isVegetarian()
         );
     }
-
+    // Loads an existing item
     public void loadItem(Item item) {
         items.add(item);
         nextId = Math.max(nextId, item.getId() + 1);

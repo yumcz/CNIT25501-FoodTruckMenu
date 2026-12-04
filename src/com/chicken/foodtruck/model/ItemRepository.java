@@ -7,9 +7,13 @@ import java.util.List;
  */
 
 public interface ItemRepository {
+    // Defines the method for returning all stored items
     List<Item> findAll();
+    // Defines the method for finding an item via ID
     Item findById(int id);
+    // Defines the method for adding/updating an item
     Item save(Item item);
+    // Defines the method for deleting an item
     void deleteById(int id);
 
     public static void main(String[] args) {

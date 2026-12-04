@@ -13,17 +13,20 @@ import javax.swing.SwingUtilities;
 public class Main {
 
     public static void main(String[] args) {
-
+        // Runs the GUI via EDT
         SwingUtilities.invokeLater(() -> {
-
+            // Creates a file-based repository to store items
             ItemRepository repository =
                     new FileItemRepository();
-
+            // Creates the GUI
             View view = new View();
-
+            // Creates the controller for repository and view
             new Controller(repository, view);
-
+            // Makes the GUI visible
             view.setVisible(true);
         });
+
+        System.out.println(System.getProperty("user.name"));
+        System.out.println(java.time.LocalDateTime.now());
     }
 }

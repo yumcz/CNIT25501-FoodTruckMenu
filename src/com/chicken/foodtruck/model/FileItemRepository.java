@@ -8,39 +8,39 @@ import java.util.*;
  * Shows results of the file item repository
  */
 public class FileItemRepository implements ItemRepository {
-
+    // Creates an in-memory repository for managing items while running the program
     private final InMemoryItemRepository memory =
             new InMemoryItemRepository();
-
+    // Specifies the file to permantely store items
     private final Path file = Paths.get("menu.csv");
-
+    // Constructor that loads saved items
     public FileItemRepository() {
         load();
     }
-
+    // Overrides items stored
     @Override
     public List<Item> findAll() {
         return memory.findAll();
     }
-
+    // Overrides items via ID
     @Override
     public Item findById(int id) {
         return memory.findById(id);
     }
-
+    // Overrides existing items added/updated
     @Override
     public Item save(Item item) {
         Item saved = memory.save(item);
         saveToFile();
         return saved;
     }
-
+    // Overrides existing items deleted
     @Override
     public void deleteById(int id) {
         memory.deleteById(id);
         saveToFile();
     }
-
+    // Writes all items to the CSV file
     private void saveToFile() {
         try (BufferedWriter writer =
                      Files.newBufferedWriter(file)) {
@@ -61,7 +61,7 @@ public class FileItemRepository implements ItemRepository {
                     "Unable to save menu data.", e);
         }
     }
-
+    // Loads saved items from the CSV file
     private void load() {
         if (!Files.exists(file)) {
             return;
@@ -96,17 +96,21 @@ public class FileItemRepository implements ItemRepository {
                     "Unable to load menu data.", e);
         }
     }
-
+    // Converts a regular string to a Base64 string
     private String encode(String value) {
         return Base64.getEncoder().encodeToString(
                 value.getBytes(java.nio.charset.StandardCharsets.UTF_8)
         );
     }
-
+    // Converts a Base 64 string to a regular string
     private String decode(String value) {
         return new String(
                 Base64.getDecoder().decode(value),
                 java.nio.charset.StandardCharsets.UTF_8
         );
+    }
+    public static void main(String[] args) {
+        System.out.println(System.getProperty("user.name"));
+        System.out.println(java.time.LocalDateTime.now());
     }
 }

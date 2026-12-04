@@ -8,19 +8,21 @@ import com.chicken.foodtruck.model.ItemRepository;
  * Shows results of the controller
  */
 public class Controller {
-
+    // Stores the repository managing items
     private final ItemRepository repository;
+    // Stores the view managing GUI
     private final View view;
-
+    // Constructor that connects repository/view
     public Controller(ItemRepository repository, View view) {
+        // Assigns repository/view to controller
         this.repository = repository;
         this.view = view;
-
+        // Attaches action listeners for clicked buttons
         view.getAddButton().addActionListener(e -> addItem());
         view.getUpdateButton().addActionListener(e -> updateItem());
         view.getDeleteButton().addActionListener(e -> deleteItem());
         view.getClearButton().addActionListener(e -> view.clearFields());
-
+        // Attaches selection listener for changed actions
         view.getTable().getSelectionModel()
                 .addListSelectionListener(e -> {
                     if (!e.getValueIsAdjusting()) {
@@ -40,7 +42,7 @@ public class Controller {
 
         refreshTable();
     }
-
+    // Reads information from input field to create item
     private Item readForm(int id) {
         double price;
 
@@ -57,7 +59,7 @@ public class Controller {
                 view.isVegetarianSelected()
         );
     }
-
+    // Adds a new item
     private void addItem() {
         try {
             Item item = readForm(0);
@@ -68,7 +70,7 @@ public class Controller {
             view.showError(e.getMessage());
         }
     }
-
+    // Updates an item
     private void updateItem() {
         int row = view.getTable().getSelectedRow();
 
@@ -89,7 +91,7 @@ public class Controller {
             view.showError(e.getMessage());
         }
     }
-
+    // Deletes an item
     private void deleteItem() {
         int row = view.getTable().getSelectedRow();
 
@@ -105,8 +107,13 @@ public class Controller {
         refreshTable();
         view.clearFields();
     }
-
+    // Refreshes the table
     private void refreshTable() {
         view.displayItems(repository.findAll());
+    }
+
+    public static void main(String[] args) {
+        System.out.println(System.getProperty("user.name"));
+        System.out.println(java.time.LocalDateTime.now());
     }
 }
