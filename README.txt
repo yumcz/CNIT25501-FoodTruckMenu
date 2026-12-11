@@ -37,6 +37,7 @@ Opening Instructions include
     7. Click the address bar in File Explorer
     8. Enter "cmd"
     9. Enter "java -jar Project.jar" inside the Command Prompt
+        *10 examples of menu items can be found in the folder "CNIT_255___Project.jar" under "menu.csv"
 Adding menu items instructions include
     1. Entered name, description, price, and dietary option
     2. Click Add
