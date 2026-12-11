@@ -27,6 +27,16 @@ Opening Instructions include
     4. Trust the project
     5. Open and access Main.java
     6. Run Main.java
+    OR
+    1. Download the project files via GitHub
+    2. Extract the zip folder
+    3. Open the folder "CNIT25501-FoodTruckMenu-master"
+    4. Open the folder "out"
+    5. Open the folder "artifacts"
+    6. Open the folder "CNIT_255___Project.jar"
+    7. Click the address bar in File Explorer
+    8. Enter "cmd"
+    9. Enter "java -jar Project.jar" inside the Command Prompt
 Adding menu items instructions include
     1. Entered name, description, price, and dietary option
     2. Click Add
