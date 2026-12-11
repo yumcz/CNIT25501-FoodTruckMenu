@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" build-on-make="true" name="CNIT 255 - Project:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/CNIT_255___Project_jar</output-path>
+    <root id="archive" name="CNIT 255 - Project.jar">
+      <element id="module-output" name="CNIT 255 - Project" />
+    </root>
+  </artifact>
+</component>
