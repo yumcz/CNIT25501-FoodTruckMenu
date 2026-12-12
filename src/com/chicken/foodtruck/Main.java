@@ -1,6 +1,6 @@
 package com.chicken.foodtruck;
 import com.chicken.foodtruck.model.ItemRepository;
-import com.chicken.foodtruck.model.FileItemRepository;
+import com.chicken.foodtruck.model.PersistentItemRepository;
 import com.chicken.foodtruck.view.ItemView;
 import com.chicken.foodtruck.view.ItemController;
 import javax.swing.SwingUtilities;
@@ -16,7 +16,7 @@ public class Main {
         SwingUtilities.invokeLater(() -> {
             // Creates a file-based repository to store items
             ItemRepository repository =
-                    new FileItemRepository();
+                    new PersistentItemRepository();
             // Creates the GUI
             ItemView view = new ItemView();
             // Creates the controller for repository and view

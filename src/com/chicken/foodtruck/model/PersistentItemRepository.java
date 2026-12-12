@@ -3,18 +3,18 @@ import java.io.*;
 import java.nio.file.*;
 import java.util.*;
 /**
- * FileItemRepository.java
+ * PersistentItemRepository.java
  * @author Andrew Ngo, Kotaro Tomas
- * Shows results of the file item repository
+ * Shows results of the persistent item repository
  */
-public class FileItemRepository implements ItemRepository {
+public class PersistentItemRepository implements ItemRepository {
     // Creates an in-memory repository for managing items while running the program
     private final InMemoryItemRepository memory =
             new InMemoryItemRepository();
-    // Specifies the file to permantely store items
+    // Specifies the file to permenantly store items
     private final Path file = Paths.get("menu.csv");
     // Constructor that loads saved items
-    public FileItemRepository() {
+    public PersistentItemRepository() {
         load();
     }
     // Overrides items stored
